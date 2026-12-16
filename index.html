@@ -102,6 +102,18 @@ main{width:100%}#stage{background-size:cover}#scene{width:58%}
 #start{left:53%;width:24%;height:20%;bottom:20%;font-size:8cqh}
 #jumpBtn{left:79%;width:18%;height:20%;bottom:20%}
 }
+
+#listen{position:absolute;z-index:3;top:12%;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:6%;width:min(30cqw,17cqh);height:max(44px,9cqh);color:#144636;font:800 min(10cqw,6cqh) Arial;border-radius:40px;border:3px solid #144636;background:#fffbea}
+#listen svg{width:50%;height:72%}
+#listen span+svg{width:29%}
+#listen:active{scale:.98}
+.leafPick{cursor:pointer;outline:none}
+.leafPick:focus-visible .leafShape,.leafPick.lightUp .leafShape{filter:drop-shadow(0 0 11px #ffd932) drop-shadow(0 0 5px white)}
+.leafPick[data-missed] .leafShape{opacity:.52}
+#leafHand{animation:tap .9s infinite}
+#free{vertical-align:middle;width:22px;height:22px;accent-color:#147955}
+#climb[role=button]{cursor:pointer}
+@media(min-aspect-ratio:1/1){#listen{left:28%;top:32%;height:16cqh;width:24cqh;font-size:9cqh}}
 </style>
 
 <main>
@@ -164,7 +176,7 @@ main{width:100%}#stage{background-size:cover}#scene{width:58%}
 
 <button aria-label="Cijfers oefenen" class="action" id="start"><svg viewBox="0 0 32 32"><path fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round" d="M7 4L27 16L7 28Z"/></svg><span id="label"></span></button>
 <button class="action" id="jumpBtn" aria-label="Bananensprong spelen"><svg viewBox="0 0 90 60"><path fill="none" stroke="#773911" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M17 51V14M4 28L17 14L30 28"/><use href="#banana" transform="translate(30 2) scale(1.15)"/></svg></button>
-<button id="climb" hidden aria-label="Spring naar de banaan">
+<button id="listen" hidden aria-label="Vraag nog eens horen"></button><div id="climb" hidden>
 <svg viewBox="0 0 400 760" preserveAspectRatio="xMidYMid meet">
 <defs>
 <linearGradient id="canopy" x2="0" y2="1"><stop stop-color="#75e8fa"/><stop offset="1" stop-color="#fff5aa"/></linearGradient>
@@ -175,6 +187,12 @@ main{width:100%}#stage{background-size:cover}#scene{width:58%}
 <path d="M-136 2Q-85-10 55-8Q81-6 69 5Q42 2 32 19Q21 23 10 5Q-11 0-19 14Q-31 34-40 9L-136 26Z" fill="#58b444"/>
 <path d="M-136 0Q-48-17 63-8L66 1Q-28-3-136 13Z" fill="#c6f553"/>
 <use href="#flower" transform="translate(-60 -10) scale(.71)"/>
+</g>
+<g id="leafBadge">
+<path fill="#206039" d="M-78 3Q-73-67 3-56Q33-48 75-58Q90 26 37 51Q-49 85-78 3Z"/>
+<path fill="#baf45a" stroke="#358140" stroke-width="4" d="M-76-3Q-73-71 2-59Q35-52 76-61Q87 13 32 43Q-46 75-76-3Z"/>
+<path d="M-60-17Q-50-42-23-44" fill="none" stroke="#efff9f" stroke-linecap="round" stroke-width="8"/>
+<use href="#banana" transform="translate(-32 -103) scale(1.3)"/>
 </g>
 <g id="sunstar" fill="#fffdf3"><path d="M0-17L4-4L16 0L4 4L0 17L-4 4L-16 0L-4-4Z"/></g>
 </defs>
@@ -196,12 +214,13 @@ main{width:100%}#stage{background-size:cover}#scene{width:58%}
 </g>
 <g id="pointAt"><path stroke="#512f27" stroke-width="4" fill="white" d="M22 68L4 40Q2 28 16 36L20 39V9Q25-1 31 9V28Q38 22 42 30Q49 25 52 35Q63 34 54 57L48 68Z"/></g>
 </g>
-<g id="jumper"><use href="#ape" transform="translate(-200 -548)"/></g>
+<g id="leaves"></g><g id="leafHand" style="display:none;pointer-events:none"><path stroke="#512f27" stroke-width="4" fill="white" d="M22 68L4 40Q2 28 16 36L20 39V9Q25-1 31 9V28Q38 22 42 30Q49 25 52 35Q63 34 54 57L48 68Z"/></g>
+<g id="jumper" style="pointer-events:none"><use href="#ape" transform="translate(-200 -548)"/></g>
 <use href="#palm" transform="translate(-16 764) rotate(-36) scale(1.35)"/>
 <use href="#palm" transform="translate(416 766) scale(-1.35 1.35) rotate(-36)"/>
-</svg></button>
+</svg></div>
 <div id="foot"><span>Stem van Ciska · elevenlabs.io</span></div>
-<dialog id="settings"><strong>Voor ouders</strong><p>Groen met 123 start het cijferspel. Met de gele banaan springt Aap bij elke tik naar de volgende tak. Die vijf sprongen tellen niet mee voor het oefenniveau.</p><p> Na twee goede beurten per getal zonder aanwijzende hand of vergissing komt er een nieuw getal bij.</p><div id="stats"></div><p>Kies een nieuw startniveau. Dit wist de oefenstand.</p><button data-limit="3">1–3</button><button data-limit="5">1–5</button><button data-limit="10">1–10</button><p>Tik op een blad, geef Aap een mango of prik twee bellen met hetzelfde getal door. Bij een nieuwe opdracht hoort je kind het getal. Tik op de luidspreker in het wolkje om de vraag te herhalen. Zonder geluid verschijnt het getal meteen. Na een tijdje helpt een handje.</p><p><small>Bananenjacht 1.1 · Stem van Ciska via elevenlabs.io</small></p><button id="back">Terug</button></dialog>
+<dialog id="settings"><strong>Voor ouders</strong><p>Groen met 123 start het cijferspel. In de gele springronde kiest je kind drie keer het blad dat Ciska noemt. Tussendoor springt Aap twee keer vrij. Het springniveau groeit apart. Alleen een goed antwoord op het gehoor vóór de cijferhint telt mee. Na twee goede antwoorden per getal komt er een getal bij.</p><div id="jumpStats"></div><label style="display:block;padding:12px;background:#e6f4c2;border-radius:20px;margin-top:8px"><input type="checkbox" id="free"> Alleen vrij springen</label><p>In het groene spel werkt het zo. Na twee goede beurten per getal zonder aanwijzende hand of vergissing komt er een nieuw getal bij.</p><div id="stats"></div><p>Kies een nieuw startniveau. Dit wist de oefenstand.</p><button data-limit="3">1–3</button><button data-limit="5">1–5</button><button data-limit="10">1–10</button><p>Tik op een blad, geef Aap een mango of prik twee bellen met hetzelfde getal door. Bij een nieuwe opdracht hoort je kind het getal. Tik op de luidspreker in het wolkje om de vraag te herhalen. Zonder geluid verschijnt het getal meteen. Na een tijdje helpt een handje.</p><p><small>Bananenjacht 1.2 · Stem van Ciska via elevenlabs.io</small></p><button id="back">Terug</button></dialog>
 </main>
 <script>
 const $=id=>document.getElementById(id)
@@ -294,7 +313,105 @@ const main=document.querySelector('main'),reduced=matchMedia('(prefers-reduced-m
 let climbing=false,hopping=false,frame=0,flightEnd,pointTimer,side
 const step=225,base=583
 function xy(id,x,y,extra=''){$(id).setAttribute('transform','translate('+x+' '+y+') '+extra)}
-function branchX(n){return 200+side*(n%2?1:-1)*97}
+let pathX=[],jumpTarget=null,missed=false,handTimer,numberTimer,signal=false,heard=false
+function branchX(n){return pathX[n]}
+function plank(i,x){
+ return '<use href="#perch" transform="translate('+x+' '+(base-i*step)+') scale('+(x>200?-1:1)+' 1)"/>'
+}
+function ladder(){
+ let p=data.ladder
+ if(!p||p.max<data.limit)p=data.ladder={max:data.limit,good:Array(11).fill(0),last:[],again:[]}
+ return p
+}
+function pair(){
+ const p=ladder()
+ let all=shuffle(Array.from({length:p.max},(_,i)=>i+1))
+ const pool=all.filter(n=>!p.last.slice(count===0?-1:-2).includes(n))
+ jumpTarget=pool.find(n=>p.again.includes(n))||pool.sort((a,b)=>p.good[a]-p.good[b])[0]
+ let other=all.find(n=>n!==jumpTarget)
+ return shuffle([jumpTarget,other])
+}
+function rememberJump(){
+ const p=ladder(),n=jumpTarget
+ p.last=[...p.last,n].slice(-2)
+ p.again=p.again.filter(x=>x!==n)
+ if(heard&&!missed&&!signal&&data.sound&&!unavailable)p.good[n]++
+ else{
+  if(missed)p.good[n]=0
+  p.again.push(n)
+ }
+ if(p.max<10&&p.good.slice(1,p.max+1).every(x=>x>=2))p.max++
+ save()
+}
+function clearJumpTimers(){clearTimeout(pointTimer);clearTimeout(handTimer);clearTimeout(numberTimer)}
+function jumpClip(){return 'blad-'+String(jumpTarget).padStart(2,'0')}
+function listenUI(){
+ const active=climbing&&!hopping&&jumpTarget!==null
+ $('listen').hidden=!active
+ if(!active)return
+ const silent=!data.sound||unavailable
+ if(silent)signal=true
+ $('listen').innerHTML=(signal?'<span>'+jumpTarget+'</span>':'')+(silent?'':speaker(true))
+ $('listen').setAttribute('aria-label',silent?'Wijs het juiste blad aan':'Vraag nog eens horen')
+}
+function pointLeaf(){
+ if(!climbing||hopping||jumpTarget===null)return
+ signal=true;listenUI()
+ const leaf=document.querySelector('[data-leaf="'+jumpTarget+'"]')
+ if(!leaf)return
+ leaf.classList.add('lightUp')
+ xy('leafHand',Number(leaf.dataset.x)-15,319,'scale(.86)')
+ $('leafHand').style.display=''
+}
+function askLeaf(again=false){
+ clearJumpTimers()
+ if(!data.sound||unavailable)signal=true
+ listenUI()
+ const clip=jumpClip()
+ if(again)speak('probeer',clip)
+ else {
+  const spoken=speak(clip),token=sequence
+  spoken.then(()=>{if(token===sequence&&climbing&&!hopping&&data.sound&&!unavailable)heard=true})
+ }
+ if(!signal)numberTimer=setTimeout(()=>{signal=true;listenUI()},5100)
+ handTimer=setTimeout(pointLeaf,again?4000:8600)
+}
+$('listen').onclick=()=>{
+ if(!climbing||hopping||jumpTarget===null)return
+ if(!data.sound||unavailable)pointLeaf()
+ else{wake();askLeaf()}
+}
+function chooseLeaf(b){
+ if(!climbing||hopping||jumpTarget===null||b.dataset.missed||!b.isConnected)return
+ if(+b.dataset.leaf!==jumpTarget){
+  missed=signal=true
+  b.dataset.missed='yes';b.setAttribute('aria-disabled','true')
+  if(!reduced.matches)b.querySelector('.leafShape').animate([{transform:'translateX(0)'},{transform:'translateX(6px)'},{transform:'translateX(-6px)'},{transform:'translateX(0)'}],{duration:380})
+  askLeaf(true);return
+ }
+ const x=+b.dataset.x
+ pathX[count+1]=x
+ rememberJump()
+ $('leaves').replaceChildren()
+ xy('jumpFruit',x,base-step-92);$('jumpFruit').style.display=''
+ jump()
+}
+function numberedLeaves(){
+ const options=pair()
+ missed=false;signal=false;heard=false
+ $('leaves').innerHTML=options.map((n,i)=>{
+ const x=i===0?103:297
+ return '<g transform="translate('+x+' 286)" class="leafPick" data-x="'+x+'" data-leaf="'+n+'" role="button" aria-label="Blad '+n+'" tabindex="0">'+
+ '<g class="leafShape"><use href="#leafBadge"/><text text-anchor="middle" y="23" style="fill:#123e36;stroke:none;font-size:68px;font-family:Arial,sans-serif;font-weight:800;letter-spacing:-3px">'+n+'</text></g>'+
+ '<rect fill="transparent" x="-94" y="-112" width="188" height="216" rx="20"/></g>'
+ }).join('')
+ for(const b of $('leaves').children){
+  b.onclick=e=>{e.stopPropagation();chooseLeaf(b)}
+  b.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)chooseLeaf(b)}}
+ }
+ askLeaf()
+}
+
 function face(x,y,sx=1,sy=1,rotate=0){
  xy('jumper',x,y,'rotate('+rotate+') scale('+(.49*sx)+' '+(.49*sy)+')')
 }
@@ -304,6 +421,24 @@ function camera(at){
  xy('hills',0,step*.15*at)
 }
 function setFruit(){
+ clearJumpTimers()
+ $('leafHand').style.display='none'
+ $('jumpFruit').style.display='none'
+ $('pathDots').replaceChildren()
+ $('leaves').replaceChildren()
+ $('pointAt').style.display=''
+ $('pointAt').removeAttribute('transform')
+ jumpTarget=null
+ const quiz=data.free!==true&&count%2===0
+ $('climb').setAttribute('role',quiz?'group':'button')
+ $('climb').setAttribute('aria-label',quiz?'Kies een blad':'Spring naar de banaan')
+ $('climb').tabIndex=quiz?-1:0
+ 
+ const slots=quiz?[103,297]:[400-branchX(count)]
+ $('branches').innerHTML=pathX.slice(0,count+1).map((v,i)=>plank(i,v)).join('')+slots.map(x=>plank(count+1,x)).join('')
+ if(quiz){numberedLeaves();return}
+ listenUI()
+ pathX[count+1]=slots[0]
  const x=branchX(count+1),y=base-step-92
  xy('jumpFruit',x,y)
  xy('pointAt',x>200?-62:6,28,'scale(.78)')
@@ -328,9 +463,9 @@ function startClimb(){
  let x=dir<0?0:400
  return '<g transform="translate('+x+' 0) scale('+(-dir)+' 1)"><path d="M-7 -900V1000" stroke="#67422a" stroke-width="65"/><path d="M10 -900V1000" stroke="#a5682e" stroke-width="23"/>'+Array.from({length:12},(_,i)=>'<use href="#palm" transform="translate(0 '+(i*143-790+(dir>0?60:0))+') rotate('+(i%2?6:38)+') scale(.67)"/>').join('')+'</g>'
  }).join('')
- $('branches').innerHTML=Array.from({length:6},(_,i)=>'<use href="#perch" transform="translate('+branchX(i)+' '+(base-i*step)+') scale('+(branchX(i)>200?-1:1)+' 1)"/>').join('')
+ pathX=[200+97*side]
  camera(0);face(branchX(0),base);setFruit();render()
- speak('avontuur')
+ if(data.free)speak('avontuur')
 }
 function springNote(){
  if(!ctx||unavailable||!data.sound)return
@@ -347,11 +482,12 @@ function collect(){
 }
 function jump(){
  if(!climbing||hopping)return
- hopping=true
- clearTimeout(pointTimer)
+ hopping=true;clearJumpTimers();listenUI()
+ $('leafHand').style.display='none'
+ $('branches').innerHTML=pathX.map((v,i)=>plank(i,v)).join('')
  $('pointAt').style.display='none';$('pathDots').replaceChildren()
  silence();wake();springNote()
- if(count===0)speak('springen')
+ if(jumpTarget!==null)speak(count===0?'ja':count===2?'goed-gevonden':'juichen');else if(count===0)speak('springen')
  const n=count,x=branchX(n),end=branchX(n+1),begin=performance.now(),short=reduced.matches
  const flight=short?150:790,landing=short?60:165,pan=short?60:525
  function move(now){
@@ -378,18 +514,20 @@ function jump(){
  frame=requestAnimationFrame(move)
 }
 function leaveTree(){
- cancelAnimationFrame(frame);clearTimeout(flightEnd);clearTimeout(pointTimer)
+ cancelAnimationFrame(frame);clearTimeout(flightEnd);clearJumpTimers();jumpTarget=null
  silence();climbing=false;hopping=false;main.classList.remove('climbing')
  $('ape').lastElementChild.style.display=''
 }
 $('jumpBtn').onclick=startClimb
-$('climb').onclick=jump
+$('climb').onclick=()=>{if(jumpTarget===null)jump()}
+$('climb').onkeydown=e=>{if(jumpTarget===null&&!e.repeat&&['Enter',' '].includes(e.key)){e.preventDefault();jump()}}
 $('home').onclick=()=>{
  leaveTree();count=0;$('line').textContent='De';$('title').textContent='Bananenjacht'
  $('jumpBtn').classList.remove('prize');render()
 }
 
 function render(){
+listenUI()
 $('audio').innerHTML=speaker(data.sound)
 stage.hidden=!playing;$('track').hidden=!playing&&!climbing;$('climb').hidden=!climbing
 $('logo').toggleAttribute('hidden',playing||climbing);$('start').hidden=$('jumpBtn').hidden=playing||climbing
@@ -470,10 +608,11 @@ for(let i=0;i<38;i++){let p=document.createElement('i');p.textContent='★';p.st
 function start(){clearTimeout(timer);$('ape').classList.remove('win');silence();wake();order=[0,1,2,0,1].map(n=>(n+round)%3);round++;count=0;playing=true;ask(round===1?['welkom']:round===2?['avontuur']:round===4?['waterlelies']:[])}
 $('start').onclick=start
 $('prompt').onclick=()=>{if(!locked){if(!data.sound)hint();else{wake();render();if(unavailable)hint();else promptVoice()}}}
-$('audio').onclick=()=>{silence();data.sound=!data.sound;if(data.sound){wake();if(playing){if(!locked)promptVoice()}else if(!climbing)speak('welkom')}save();render()}
+$('audio').onclick=()=>{silence();data.sound=!data.sound;if(data.sound){wake();if(playing){if(!locked)promptVoice()}else if(!climbing)speak('welkom');else if(!hopping&&jumpTarget!==null)askLeaf()}save();render()}
 $('settings').onclose=()=>{if(playing&&!locked&&!restarting){promptVoice()}restarting=false}
-$('options').onclick=()=>{if(playing&&locked)return;silence();stopHint();$('stats').textContent='Nu 1 t/m '+data.limit+' · Twee keer goed op rij: '+(data.hits.map((h,n)=>h>=2?n:null).filter(Boolean).join(', ')||'nog geen');$('settings').showModal()}
+$('options').onclick=()=>{if(playing&&locked)return;silence();stopHint();$('stats').textContent='Nu 1 t/m '+data.limit+' · Twee keer goed op rij: '+(data.hits.map((h,n)=>h>=2?n:null).filter(Boolean).join(', ')||'nog geen');$('free').checked=!!data.free;$('jumpStats').textContent='Springen met 1 t/m '+ladder().max;$('settings').showModal()}
 $('back').onclick=()=>$('settings').close()
-let restarting=false;document.querySelectorAll('[data-limit]').forEach(b=>b.onclick=()=>{data.limit=+b.dataset.limit;data.recent=[];data.due=[];data.hits.fill(0);save();restarting=true;$('settings').close();start()})
+$('free').onchange=()=>{data.free=$('free').checked;save()}
+let restarting=false;document.querySelectorAll('[data-limit]').forEach(b=>b.onclick=()=>{delete data.ladder;data.limit=+b.dataset.limit;data.recent=[];data.due=[];data.hits.fill(0);save();restarting=true;$('settings').close();start()})
 render()
 </script></html>
